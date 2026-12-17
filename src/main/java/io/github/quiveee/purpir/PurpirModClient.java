@@ -1,9 +1,8 @@
 package io.github.quiveee.purpir;
 
 import io.github.quiveee.purpir.init.ModEntities;
-import io.github.quiveee.purpir.client.model.FiredCharModel;
+import io.github.quiveee.purpir.client.renderer.FiredCharRenderer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
@@ -32,11 +31,6 @@ public class PurpirModClient {
     }
     @SubscribeEvent
     public static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        // Registers a safe fallback renderer so the game doesn't crash when summoning your entity
-        event.registerEntityRenderer(ModEntities.FIRED_CHAR.get(), NoopRenderer::new);
-    }
-    @SubscribeEvent
-    public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
-        event.registerLayerDefinition(FiredCharModel.LAYER_LOCATION, FiredCharModel::createBodyLayer);
+        event.registerEntityRenderer(ModEntities.FIRED_CHAR.get(), FiredCharRenderer::new);
     }
 }

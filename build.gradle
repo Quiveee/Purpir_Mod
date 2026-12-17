@@ -87,6 +87,7 @@ configurations {
 dependencies {
     // Standard NeoForge setup (Minecraft 1.21.1)
     implementation "net.neoforged:neoforge:21.1.235"
+    implementation "curse.maven:geckolib-388172:6659026"
 
         // --- CREATE DEPENDENCY ---
     compileOnly "curse.maven:create-328085:7963363"
