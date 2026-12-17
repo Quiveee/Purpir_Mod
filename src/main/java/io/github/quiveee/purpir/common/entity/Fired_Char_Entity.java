@@ -53,6 +53,9 @@ public class Fired_Char_Entity extends PathfinderMob implements GeoEntity {
         boolean hit = super.doHurtTarget(target);
         if (hit) {
             triggerAnim("attack", "attack");
+            if (target instanceof Player player) {
+                player.igniteForSeconds(1.0F);
+            }
         }
         return hit;
     }
@@ -72,6 +75,6 @@ public class Fired_Char_Entity extends PathfinderMob implements GeoEntity {
                 .add(Attributes.MAX_HEALTH, 20.0D)
                 .add(Attributes.MOVEMENT_SPEED, 0.276D)
                 .add(Attributes.FOLLOW_RANGE, 5.0D)
-                .add(Attributes.ATTACK_DAMAGE, 4.0D);
+                .add(Attributes.ATTACK_DAMAGE, 2.0D);
     }
 }

@@ -17,7 +17,7 @@ public class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<Fired_Char_Entity>> FIRED_CHAR =
             ENTITIES.register("fired_char", () ->
                     EntityType.Builder.of(Fired_Char_Entity::new, MobCategory.MONSTER)
-                            .sized(0.6F, 1.9F)
+                            .sized(0.6F, 0.95F)
                             .build(ResourceLocation.fromNamespaceAndPath(Purpir.MODID, "fired_char").toString())
             );
 
