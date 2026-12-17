@@ -1,6 +1,7 @@
 package io.github.quiveee.purpir;
 
 import io.github.quiveee.purpir.init.ModEntities;
+import io.github.quiveee.purpir.client.model.FiredCharModel;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.neoforged.api.distmarker.Dist;

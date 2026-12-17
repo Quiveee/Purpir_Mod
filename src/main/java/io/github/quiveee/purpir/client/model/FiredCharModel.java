@@ -1,8 +1,8 @@
-package io.github.quivee.purpir.client.model;
+package io.github.quiveee.purpir.client.model;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import io.github.quivee.purpir.Purpir;
+import io.github.quiveee.purpir.Purpir;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
@@ -11,14 +11,14 @@ import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 
-public class fired_char<T extends Entity> extends EntityModel<T> {
+public class FiredCharModel<T extends Entity> extends EntityModel<T> {
     // Updated ResourceLocation syntax for 1.21.1
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(
             ResourceLocation.fromNamespaceAndPath(Purpir.MODID, "fired_char"), "main"
     );
     private final ModelPart Base;
 
-    public fired_char(ModelPart root) {
+    public FiredCharModel(ModelPart root) {
         this.Base = root.getChild("Base");
     }
 
