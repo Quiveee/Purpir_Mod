@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "item": "purpir:lucius_soul"
+    },
+    "P": {
+      "item": "purpir:pyre_soul"
+    },
+    "S": {
+      "item": "minecraft:nether_star"
+    },
+    "U": {
+      "item": "purpir:unstable_soul"
+    }
+  },
+  "pattern": [
+    " P ",
+    " S ",
+    "L U"
+  ],
+  "result": {
+    "count": 1,
+    "id": "purpir:kratic_soul"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "block.purpir.ultra_purple_block": "Ultra Purple Block",
+  "block.purpir.ultra_purple_casing": "Ultra Purple Casing",
+  "block.purpir.char_log": "Char Log",
+  "block.purpir.char_plank": "Char Plank",
+
+  "item.purpir.ultra_purple_matter": "Ultra Purple Matter",
+  "item.purpir.supreme_purple_matter": "Supreme Purple Matter",
+  "item.purpir.hardened_purple_matter": "Hardened Purple Matter",
+  "item.purpir.purple_matter": "Purple Matter",
+  "item.purpir.unstable_soul": "Unstable Soul",
+  "item.purpir.lucius_soul": "Lucius Soul",
+  "item.purpir.kratic_soul": "Kratic Soul",
+  "item.purpir.pyre_soul": "Pyre Soul",
+  "item.purpir.compressed_blue_aurora": "Compressed Blue Aurora",
+  "item.purpir.compressed_purple_aurora": "Compressed Purple Aurora",
+
+  "itemGroup.purpir.purpir_tab": "Purpir"
+}

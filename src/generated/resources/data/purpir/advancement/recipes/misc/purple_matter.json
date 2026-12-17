@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "purpir:purple_matter"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_ultra_purple_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": "purpir:ultra_purple_block"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_ultra_purple_block"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "purpir:purple_matter"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "purpir:block/ultra_purple_casing"
+  }
+}

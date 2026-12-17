@@ -1,0 +1,16 @@
+{
+  "type": "create:item_application",
+  "ingredients": [
+    {
+      "tag": "c:stripped_logs"
+    },
+    {
+      "item": "purpir:ultra_purple_matter"
+    }
+  ],
+  "results": [
+    {
+      "id": "purpir:ultra_purple_casing"
+    }
+  ]
+}
