@@ -19,10 +19,15 @@ public class CharLogProcessorScreen extends AbstractContainerScreen<CharLogProce
         super(menu, inventory, title);
         imageWidth = GUI_WIDTH;
         imageHeight = GUI_HEIGHT;
-        titleLabelX = (imageWidth - font.width(title)) / 2;
         titleLabelY = 6;
         inventoryLabelX = 8;
         inventoryLabelY = 72;
+    }
+
+    @Override
+    protected void init() {
+        super.init();
+        titleLabelX = (imageWidth - font.width(title)) / 2;
     }
 
     @Override
