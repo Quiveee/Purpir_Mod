@@ -18,17 +18,24 @@ import software.bernie.geckolib.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 public class GlimmerlingEntity extends PathfinderMob implements GeoEntity {
-    private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.glimmerling.idle");
-    private static final RawAnimation RUN = RawAnimation.begin().thenLoop("animation.glimmerling.run");
+    private static final RawAnimation STAND = RawAnimation.begin().thenLoop("glimmerling_stand");
+    private static final RawAnimation WALK = RawAnimation.begin().thenLoop("glimmerling_walk");
+    private static final RawAnimation RUN = RawAnimation.begin().thenLoop("glimmerling_run");
+    private static final RawAnimation SCARE = RawAnimation.begin().thenPlay("glimmerling_scare");
+    private static final RawAnimation DIE = RawAnimation.begin().thenPlay("glimmerling_die");
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
+    private boolean fleeing;
+    private int fleeTicks;
     public GlimmerlingEntity(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
     }
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>(this, "main", state ->
-                state.setAndContinue(state.isMoving() ? RUN : IDLE)));
+        controllers.add(new AnimationController<>(this, "main", state -> {
+            if (state.isMoving()) return state.setAndContinue(fleeing ? RUN : WALK);
+            return state.setAndContinue(STAND);
+        }).triggerableAnim("scare", SCARE).triggerableAnim("run", RUN).triggerableAnim("die", DIE));
     }
 
     @Override
@@ -40,7 +47,13 @@ public class GlimmerlingEntity extends PathfinderMob implements GeoEntity {
     protected void registerGoals() {
         // Crouching players are ignored; otherwise it bolts at roughly 10x player walking speed.
         goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Player.class, 10.0F, 10.0D, 10.0D,
-                player -> !player.isCrouching()));
+                player -> !player.isCrouching()) {
+            @Override
+            public void start() {
+                super.start();
+                startFleeing();
+            }
+        });
         goalSelector.addGoal(2, new LookAtPlayerGoal(this, Player.class, 10.0F));
         goalSelector.addGoal(3, new RandomLookAroundGoal(this));
     }
@@ -49,8 +62,27 @@ public class GlimmerlingEntity extends PathfinderMob implements GeoEntity {
     public void tick() {
         super.tick();
         if (level().isClientSide) return;
+        if (fleeing) {
+            fleeTicks++;
+            if (fleeTicks == 10) triggerAnim("main", "run");
+            if (fleeTicks == 60) {
+                navigation.stop();
+                triggerAnim("main", "die");
+            }
+            if (fleeTicks >= 80) {
+                discard();
+                return;
+            }
+        }
         long dayTime = level().getDayTime() % 24000L;
         if (dayTime >= 12000L || level().getBrightness(LightLayer.SKY, blockPosition()) < 7) discard();
+    }
+
+    private void startFleeing() {
+        if (fleeing || level().isClientSide) return;
+        fleeing = true;
+        fleeTicks = 0;
+        triggerAnim("main", "scare");
     }
 
     public static AttributeSupplier.Builder createAttributes() {
