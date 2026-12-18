@@ -18,19 +18,24 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.network.chat.Component;
+import io.github.quiveee.purpir.menu.CharLogProcessorMenu;
 
 import java.util.List;
 
-public class CharLogProcessorBlockEntity extends BlockEntity implements IMekanismHeatHandler {
+public class CharLogProcessorBlockEntity extends BlockEntity implements IMekanismHeatHandler, MenuProvider {
     private static final double HEAT_PER_LOG = 500.0D;
+    public static final int MAX_STORED_JOULES = 10_000;
     private final SimpleContainer inventory = new SimpleContainer(2) {
         @Override public boolean canPlaceItem(int slot, ItemStack stack) {
             return slot == 0 ? stack.is(ItemTags.LOGS) : stack.isEmpty();
         }
         @Override public void setChanged() { super.setChanged(); CharLogProcessorBlockEntity.this.setChanged(); }
     };
-    private final IHeatCapacitor heatCapacitor = BasicHeatCapacitor.create(
-            1.0D, 1.0D, 1.0D, () -> HeatAPI.AMBIENT_TEMP, this::setChanged);
+    private final BoundedHeatCapacitor heatCapacitor = new BoundedHeatCapacitor();
     private int processTicks;
 
     public CharLogProcessorBlockEntity(BlockPos pos, BlockState state) {
@@ -38,6 +43,32 @@ public class CharLogProcessorBlockEntity extends BlockEntity implements IMekanis
     }
 
     public Container getItems() { return inventory; }
+
+    public int getStoredJoules() {
+        double ambientHeat = HeatAPI.AMBIENT_TEMP * heatCapacitor.getHeatCapacity();
+        return (int) Math.max(0, Math.min(MAX_STORED_JOULES, Math.floor(heatCapacitor.getHeat() - ambientHeat)));
+    }
+
+    @Override
+    public Component getDisplayName() { return Component.translatable("block.purpir.char_log_processor"); }
+
+    @Override
+    public AbstractContainerMenu createMenu(int containerId, Inventory playerInventory, Player player) {
+        return new CharLogProcessorMenu(containerId, playerInventory, this);
+    }
+
+    private class BoundedHeatCapacitor extends BasicHeatCapacitor {
+        private BoundedHeatCapacitor() {
+            super(1.0D, 1.0D, 1.0D, () -> HeatAPI.AMBIENT_TEMP, CharLogProcessorBlockEntity.this::setChanged);
+        }
+
+        @Override
+        public void update() {
+            super.update();
+            double maximum = HeatAPI.AMBIENT_TEMP * getHeatCapacity() + MAX_STORED_JOULES;
+            if (getHeat() > maximum) setHeat(maximum);
+        }
+    }
 
     @Override
     public List<IHeatCapacitor> getHeatCapacitors(Direction side) { return List.of(heatCapacitor); }

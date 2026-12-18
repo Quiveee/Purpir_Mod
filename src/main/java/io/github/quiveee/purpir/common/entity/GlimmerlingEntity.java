@@ -7,6 +7,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
@@ -16,6 +17,9 @@ import software.bernie.geckolib.animation.AnimatableManager;
 import software.bernie.geckolib.animation.AnimationController;
 import software.bernie.geckolib.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
+
+import java.util.EnumSet;
+import java.util.Comparator;
 
 public class GlimmerlingEntity extends PathfinderMob implements GeoEntity {
     private static final RawAnimation STAND = RawAnimation.begin().thenLoop("glimmerling_stand");
@@ -45,6 +49,40 @@ public class GlimmerlingEntity extends PathfinderMob implements GeoEntity {
 
     @Override
     protected void registerGoals() {
+        goalSelector.addGoal(0, new Goal() {
+            private Player threat;
+
+            {
+                setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+            }
+
+            @Override
+            public boolean canUse() {
+                threat = level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(10.0D),
+                                player -> player.isAlive() && !player.isCrouching())
+                        .stream()
+                        .min(Comparator.comparingDouble(GlimmerlingEntity.this::distanceToSqr))
+                        .orElse(null);
+                return threat != null && !fleeing;
+            }
+
+            @Override
+            public boolean canContinueToUse() {
+                return fleeing && fleeTicks < 10 && threat != null && threat.isAlive();
+            }
+
+            @Override
+            public void start() {
+                startFleeing();
+                navigation.stop();
+            }
+
+            @Override
+            public void tick() {
+                if (threat != null && threat.isAlive()) lookControl.setLookAt(threat, 180.0F, 180.0F);
+                navigation.stop();
+            }
+        });
         // Crouching players are ignored; otherwise it bolts at roughly 10x player walking speed.
         goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Player.class, 10.0F, 10.0D, 10.0D,
                 player -> !player.isCrouching()) {

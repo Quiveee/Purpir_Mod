@@ -4,6 +4,7 @@
   "block.purpir.char_log": "Char Log",
   "block.purpir.char_plank": "Char Plank",
   "block.purpir.char_log_processor": "Char Log Processor",
+  "screen.purpir.char_log_processor.stored_joules": "Stored Joules",
   "entity.purpir.glimmerling": "Glimmerling",
   "entity.purpir.gloomling": "Gloomling",
 

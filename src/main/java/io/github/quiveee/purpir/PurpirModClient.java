@@ -5,6 +5,8 @@ import io.github.quiveee.purpir.client.renderer.FiredCharRenderer;
 import io.github.quiveee.purpir.client.renderer.PurpirCreatureRenderer;
 import io.github.quiveee.purpir.client.renderer.GlimmerlingRenderer;
 import io.github.quiveee.purpir.client.renderer.GloomlingRenderer;
+import io.github.quiveee.purpir.menu.CharLogProcessorScreen;
+import io.github.quiveee.purpir.menu.ModMenus;
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -13,6 +15,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 
@@ -37,5 +40,10 @@ public class PurpirModClient {
         event.registerEntityRenderer(ModEntities.FIRED_CHAR.get(), FiredCharRenderer::new);
         event.registerEntityRenderer(ModEntities.GLIMMERLING.get(), GlimmerlingRenderer::new);
         event.registerEntityRenderer(ModEntities.GLOOMLING.get(), GloomlingRenderer::new);
+    }
+
+    @SubscribeEvent
+    public static void registerMenuScreens(RegisterMenuScreensEvent event) {
+        event.register(ModMenus.CHAR_LOG_PROCESSOR.get(), CharLogProcessorScreen::new);
     }
 }

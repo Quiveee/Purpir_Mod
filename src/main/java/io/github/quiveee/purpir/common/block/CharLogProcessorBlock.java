@@ -11,7 +11,9 @@ import org.jetbrains.annotations.Nullable;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.BlockHitResult;
 
 public class CharLogProcessorBlock extends BaseEntityBlock {
     public static final MapCodec<CharLogProcessorBlock> CODEC = simpleCodec(CharLogProcessorBlock::new);
@@ -26,6 +28,14 @@ public class CharLogProcessorBlock extends BaseEntityBlock {
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new CharLogProcessorBlockEntity(pos, state);
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+        BlockEntity blockEntity = level.getBlockEntity(pos);
+        if (!(blockEntity instanceof CharLogProcessorBlockEntity processor)) return InteractionResult.PASS;
+        if (!level.isClientSide) player.openMenu(processor, buffer -> buffer.writeBlockPos(pos));
+        return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
     @Nullable
