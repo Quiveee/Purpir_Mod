@@ -49,6 +49,8 @@ public class CharLogProcessorBlockEntity extends BlockEntity implements IMekanis
         return (int) Math.max(0, Math.min(MAX_STORED_JOULES, Math.floor(heatCapacitor.getHeat() - ambientHeat)));
     }
 
+    public int getProcessProgress() { return processTicks; }
+
     @Override
     public Component getDisplayName() { return Component.translatable("block.purpir.char_log_processor"); }
 

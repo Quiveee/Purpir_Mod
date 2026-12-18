@@ -18,7 +18,9 @@ public class CharLogProcessorMenu extends AbstractContainerMenu {
     private final CharLogProcessorBlockEntity processor;
     private final ContainerLevelAccess access;
     private final DataSlot storedHeat;
+    private final DataSlot processProgress;
     private int syncedStoredHeat;
+    private int syncedProcessProgress;
 
     public CharLogProcessorMenu(int containerId, Inventory playerInventory, FriendlyByteBuf extraData) {
         this(containerId, playerInventory,
@@ -42,14 +44,28 @@ public class CharLogProcessorMenu extends AbstractContainerMenu {
                 CharLogProcessorMenu.this.syncedStoredHeat = value;
             }
         };
+        this.processProgress = new DataSlot() {
+            @Override public int get() {
+                if (CharLogProcessorMenu.this.processor != null
+                        && CharLogProcessorMenu.this.processor.getLevel() != null
+                        && !CharLogProcessorMenu.this.processor.getLevel().isClientSide) {
+                    return CharLogProcessorMenu.this.processor.getProcessProgress();
+                }
+                return CharLogProcessorMenu.this.syncedProcessProgress;
+            }
+
+            @Override public void set(int value) {
+                CharLogProcessorMenu.this.syncedProcessProgress = value;
+            }
+        };
         this.access = processor == null ? ContainerLevelAccess.NULL
                 : ContainerLevelAccess.create(processor.getLevel(), processor.getBlockPos());
         Container inventory = processor == null ? new SimpleContainer(2) : processor.getItems();
 
-        addSlot(new Slot(inventory, 0, 44, 35) {
+        addSlot(new Slot(inventory, 0, 20, 35) {
             @Override public boolean mayPlace(ItemStack stack) { return stack.is(ItemTags.LOGS); }
         });
-        addSlot(new Slot(inventory, 1, 80, 35) {
+        addSlot(new Slot(inventory, 1, 66, 35) {
             @Override public boolean mayPlace(ItemStack stack) { return false; }
         });
 
@@ -63,9 +79,11 @@ public class CharLogProcessorMenu extends AbstractContainerMenu {
             addSlot(new Slot(playerInventory, column, 8 + column * 18, 142));
         }
         addDataSlot(storedHeat);
+        addDataSlot(processProgress);
     }
 
     public int storedHeat() { return storedHeat.get(); }
+    public int processProgress() { return processProgress.get(); }
 
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
