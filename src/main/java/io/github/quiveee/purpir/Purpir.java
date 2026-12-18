@@ -30,5 +30,9 @@ public class Purpir {
     private void registerAttributes(net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent event) {
         event.put(io.github.quiveee.purpir.init.ModEntities.FIRED_CHAR.get(),
                 io.github.quiveee.purpir.common.entity.Fired_Char_Entity.createAttributes().build());
+        event.put(io.github.quiveee.purpir.init.ModEntities.GLIMMERLING.get(),
+                io.github.quiveee.purpir.common.entity.GlimmerlingEntity.createAttributes().build());
+        event.put(io.github.quiveee.purpir.init.ModEntities.GLOOMLING.get(),
+                io.github.quiveee.purpir.common.entity.GloomlingEntity.createAttributes().build());
     }
 }
