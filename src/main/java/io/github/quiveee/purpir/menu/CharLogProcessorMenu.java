@@ -18,6 +18,7 @@ public class CharLogProcessorMenu extends AbstractContainerMenu {
     private final CharLogProcessorBlockEntity processor;
     private final ContainerLevelAccess access;
     private final DataSlot storedHeat;
+    private int syncedStoredHeat;
 
     public CharLogProcessorMenu(int containerId, Inventory playerInventory, FriendlyByteBuf extraData) {
         this(containerId, playerInventory,
@@ -28,8 +29,18 @@ public class CharLogProcessorMenu extends AbstractContainerMenu {
         super(ModMenus.CHAR_LOG_PROCESSOR.get(), containerId);
         this.processor = processor;
         this.storedHeat = new DataSlot() {
-            @Override public int get() { return CharLogProcessorMenu.this.processor == null ? 0 : CharLogProcessorMenu.this.processor.getStoredJoules(); }
-            @Override public void set(int value) { }
+            @Override public int get() {
+                if (CharLogProcessorMenu.this.processor != null
+                        && CharLogProcessorMenu.this.processor.getLevel() != null
+                        && !CharLogProcessorMenu.this.processor.getLevel().isClientSide) {
+                    return CharLogProcessorMenu.this.processor.getStoredJoules();
+                }
+                return CharLogProcessorMenu.this.syncedStoredHeat;
+            }
+
+            @Override public void set(int value) {
+                CharLogProcessorMenu.this.syncedStoredHeat = value;
+            }
         };
         this.access = processor == null ? ContainerLevelAccess.NULL
                 : ContainerLevelAccess.create(processor.getLevel(), processor.getBlockPos());
@@ -45,11 +56,11 @@ public class CharLogProcessorMenu extends AbstractContainerMenu {
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {
                 addSlot(new Slot(playerInventory, column + row * 9 + 9,
-                        19 + column * 18, 84 + row * 18));
+                        8 + column * 18, 84 + row * 18));
             }
         }
         for (int column = 0; column < 9; column++) {
-            addSlot(new Slot(playerInventory, column, 19 + column * 18, 142));
+            addSlot(new Slot(playerInventory, column, 8 + column * 18, 142));
         }
         addDataSlot(storedHeat);
     }
