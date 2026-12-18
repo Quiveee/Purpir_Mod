@@ -25,7 +25,7 @@ public class ModEntities {
 
     public static final DeferredHolder<EntityType<?>, EntityType<GlimmerlingEntity>> GLIMMERLING =
             ENTITIES.register("glimmerling", () -> EntityType.Builder.of(GlimmerlingEntity::new, MobCategory.CREATURE)
-                    .sized(0.5F, 0.8F)
+                    .sized(0.6F, 1.95F)
                     .build(ResourceLocation.fromNamespaceAndPath(Purpir.MODID, "glimmerling").toString()));
 
     public static final DeferredHolder<EntityType<?>, EntityType<GloomlingEntity>> GLOOMLING =

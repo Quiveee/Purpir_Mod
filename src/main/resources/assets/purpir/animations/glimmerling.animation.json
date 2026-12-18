@@ -1,1 +1,57 @@
-{"animations":{}}
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.glimmerling.idle": {
+      "loop": true,
+      "animation_length": 2.0,
+      "bones": {
+        "core": {
+          "position": {
+            "0.0": { "vector": [0, 0, 0] },
+            "1.0": { "vector": [0, 0.5, 0] },
+            "2.0": { "vector": [0, 0, 0] }
+          }
+        },
+        "upper_holder": {
+          "rotation": {
+            "0.0": { "vector": [0, -3, 0] },
+            "1.0": { "vector": [0, 3, 0] },
+            "2.0": { "vector": [0, -3, 0] }
+          }
+        }
+      }
+    },
+    "animation.glimmerling.run": {
+      "loop": true,
+      "animation_length": 0.5,
+      "bones": {
+        "core": {
+          "position": {
+            "0.0": { "vector": [0, 0, 0] },
+            "0.25": { "vector": [0, 1, 0] },
+            "0.5": { "vector": [0, 0, 0] }
+          },
+          "rotation": {
+            "0.0": { "vector": [0, 0, -8] },
+            "0.25": { "vector": [0, 0, 8] },
+            "0.5": { "vector": [0, 0, -8] }
+          }
+        },
+        "lower_holder": {
+          "rotation": {
+            "0.0": { "vector": [0, 0, 12] },
+            "0.25": { "vector": [0, 0, -12] },
+            "0.5": { "vector": [0, 0, 12] }
+          }
+        },
+        "upper_holder": {
+          "rotation": {
+            "0.0": { "vector": [0, 0, -12] },
+            "0.25": { "vector": [0, 0, 12] },
+            "0.5": { "vector": [0, 0, -12] }
+          }
+        }
+      }
+    }
+  }
+}

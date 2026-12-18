@@ -14,9 +14,12 @@ import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animation.AnimatableManager;
 import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 public class GlimmerlingEntity extends PathfinderMob implements GeoEntity {
+    private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.glimmerling.idle");
+    private static final RawAnimation RUN = RawAnimation.begin().thenLoop("animation.glimmerling.run");
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     public GlimmerlingEntity(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
@@ -25,7 +28,7 @@ public class GlimmerlingEntity extends PathfinderMob implements GeoEntity {
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         controllers.add(new AnimationController<>(this, "main", state ->
-                software.bernie.geckolib.animation.PlayState.STOP));
+                state.setAndContinue(state.isMoving() ? RUN : IDLE)));
     }
 
     @Override
@@ -36,7 +39,7 @@ public class GlimmerlingEntity extends PathfinderMob implements GeoEntity {
     @Override
     protected void registerGoals() {
         // Crouching players are ignored; otherwise it bolts at roughly 10x player walking speed.
-        goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Player.class, 10.0F, 1.0D, 1.0D,
+        goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Player.class, 10.0F, 10.0D, 10.0D,
                 player -> !player.isCrouching()));
         goalSelector.addGoal(2, new LookAtPlayerGoal(this, Player.class, 10.0F));
         goalSelector.addGoal(3, new RandomLookAroundGoal(this));
@@ -45,9 +48,9 @@ public class GlimmerlingEntity extends PathfinderMob implements GeoEntity {
     @Override
     public void tick() {
         super.tick();
-        if (!level().isClientSide && level().getBrightness(LightLayer.SKY, blockPosition()) < 7) {
-            discard();
-        }
+        if (level().isClientSide) return;
+        long dayTime = level().getDayTime() % 24000L;
+        if (dayTime >= 12000L || level().getBrightness(LightLayer.SKY, blockPosition()) < 7) discard();
     }
 
     public static AttributeSupplier.Builder createAttributes() {
