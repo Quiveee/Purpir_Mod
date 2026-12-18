@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " i ",
+    "ibi",
+    " i "
+  ],
+  "key": {
+    "i": { "tag": "c:plates/iron" },
+    "b": { "item": "minecraft:barrel" }
+  },
+  "result": {
+    "id": "purpir:char_log_processor",
+    "count": 1
+  }
+}

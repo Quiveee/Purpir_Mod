@@ -3,6 +3,8 @@ package io.github.quiveee.purpir;
 import io.github.quiveee.purpir.init.ModEntities;
 import io.github.quiveee.purpir.client.renderer.FiredCharRenderer;
 import io.github.quiveee.purpir.client.renderer.PurpirCreatureRenderer;
+import io.github.quiveee.purpir.client.renderer.GlimmerlingRenderer;
+import io.github.quiveee.purpir.client.renderer.GloomlingRenderer;
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -33,9 +35,7 @@ public class PurpirModClient {
     @SubscribeEvent
     public static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.FIRED_CHAR.get(), FiredCharRenderer::new);
-        event.registerEntityRenderer(ModEntities.GLIMMERLING.get(), context ->
-                new PurpirCreatureRenderer<>(context, "glimmerling", 0.25F));
-        event.registerEntityRenderer(ModEntities.GLOOMLING.get(), context ->
-                new PurpirCreatureRenderer<>(context, "gloomling", 0.4F));
+        event.registerEntityRenderer(ModEntities.GLIMMERLING.get(), GlimmerlingRenderer::new);
+        event.registerEntityRenderer(ModEntities.GLOOMLING.get(), GloomlingRenderer::new);
     }
 }

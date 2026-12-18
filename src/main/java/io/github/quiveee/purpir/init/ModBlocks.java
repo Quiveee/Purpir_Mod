@@ -7,6 +7,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import io.github.quiveee.purpir.common.block.CharLogProcessorBlock;
 
 public class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Purpir.MODID);
@@ -37,4 +38,10 @@ public class ModBlocks {
                     .strength(3.0f, 4.0f)
                     .sound(SoundType.WOOD)
             ));
+
+    public static final DeferredBlock<Block> CHAR_LOG_PROCESSOR = BLOCKS.register("char_log_processor",
+            () -> new CharLogProcessorBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GRAY)
+                    .strength(3.5F, 6.0F)
+                    .sound(SoundType.METAL)));
 }

@@ -19,6 +19,7 @@ public class ModCreativeTabs {
                 output.accept(ModBlocks.ULTRA_PURPLE_CASING.get());
                 output.accept(ModBlocks.CHAR_PLANK.get());
                 output.accept(ModBlocks.CHAR_LOG.get());
+                output.accept(ModBlocks.CHAR_LOG_PROCESSOR.get());
 
                 //Items
                 output.accept(ModItems.ULTRA_PURPLE_MATTER.get());

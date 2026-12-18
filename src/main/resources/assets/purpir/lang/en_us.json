@@ -3,6 +3,9 @@
   "block.purpir.ultra_purple_casing": "Ultra Purple Casing",
   "block.purpir.char_log": "Char Log",
   "block.purpir.char_plank": "Char Plank",
+  "block.purpir.char_log_processor": "Char Log Processor",
+  "entity.purpir.glimmerling": "Glimmerling",
+  "entity.purpir.gloomling": "Gloomling",
 
   "item.purpir.ultra_purple_matter": "Ultra Purple Matter",
   "item.purpir.supreme_purple_matter": "Supreme Purple Matter",

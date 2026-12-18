@@ -15,6 +15,7 @@ public class ModItems {
     public static final DeferredItem<BlockItem> ULTRA_PURPLE_CASING_ITEM = ITEMS.registerSimpleBlockItem(ModBlocks.ULTRA_PURPLE_CASING);
     public static final DeferredItem<BlockItem> CHAR_LOG_ITEM = ITEMS.registerSimpleBlockItem(ModBlocks.CHAR_LOG);
     public static final DeferredItem<BlockItem> CHAR_PLANK_ITEM = ITEMS.registerSimpleBlockItem(ModBlocks.CHAR_PLANK);
+    public static final DeferredItem<BlockItem> CHAR_LOG_PROCESSOR_ITEM = ITEMS.registerSimpleBlockItem(ModBlocks.CHAR_LOG_PROCESSOR);
 
     // Resource Materials
     public static final DeferredItem<Item> ULTRA_PURPLE_MATTER = ITEMS.register("ultra_purple_matter",
